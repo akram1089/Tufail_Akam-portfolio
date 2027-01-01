@@ -24,7 +24,7 @@ const ICONS = {
 /**
  * Floating navigation. Every item is a real <a href="#section"> so it works
  * without JavaScript and gives crawlers internal links; the active state is a
- * progressive enhancement driven by IntersectionObserver.
+ * progressive enhancement driven by IntersectionObserver + bottom scroll guard.
  */
 const Dock: React.FC = () => {
   const { isLight, toggleTheme } = useTheme();
@@ -38,39 +38,69 @@ const Dock: React.FC = () => {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(visible.target.id);
       },
-      { rootMargin: '-45% 0px -50% 0px', threshold: [0, 0.25, 0.5, 1] },
+      { rootMargin: '-40% 0px -48% 0px', threshold: [0, 0.25, 0.5, 1] },
     );
 
     for (const section of SECTIONS) {
       const el = document.getElementById(section.id);
       if (el) observer.observe(el);
     }
-    return () => observer.disconnect();
+
+    const onScroll = () => {
+      if (window.scrollY < 120) {
+        setActive(SECTIONS[0].id);
+        return;
+      }
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 72;
+      if (nearBottom) {
+        setActive(SECTIONS[SECTIONS.length - 1].id);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
     <nav
       aria-label="Sections"
-      className="no-print fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 sm:bottom-6"
+      className="no-print fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 sm:bottom-6"
     >
-      <ul className="flex items-center gap-0.5 rounded-full border border-line bg-card p-1.5 shadow-lg shadow-black/20 sm:gap-1 sm:p-2">
+      <ul className="dock-surface flex items-center gap-0.5 rounded-full p-1.5 sm:gap-1 sm:p-2">
         {SECTIONS.map((section) => {
           const Icon = ICONS[section.icon];
           const isActive = active === section.id;
           return (
-            <li key={section.id}>
+            <li key={section.id} className="relative">
               <a
                 href={`#${section.id}`}
                 aria-label={section.label}
                 aria-current={isActive ? 'true' : undefined}
                 title={section.label}
-                className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-colors duration-300 sm:h-11 sm:w-11 ${
+                className={`group relative flex h-10 items-center justify-center gap-2 rounded-full transition-all duration-300 ease-out sm:h-11 ${
                   isActive
-                    ? 'bg-accent text-page'
-                    : 'text-muted hover:bg-card hover:text-ink'
+                    ? 'bg-accent px-3 text-page sm:px-4'
+                    : 'w-10 text-muted hover:bg-ink/[0.06] hover:text-ink sm:w-11'
                 }`}
               >
-                <Icon size={18} aria-hidden="true" />
+                <Icon size={17} aria-hidden="true" className="shrink-0" />
+                {isActive && (
+                  <span className="hidden text-xs font-semibold tracking-tight sm:inline">
+                    {section.label}
+                  </span>
+                )}
+                {!isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-card px-2 py-1 text-xs font-medium text-ink opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+                  >
+                    {section.label}
+                  </span>
+                )}
               </a>
             </li>
           );
@@ -78,22 +108,28 @@ const Dock: React.FC = () => {
 
         <li aria-hidden="true" className="mx-1 h-5 w-px bg-line" />
 
-        <li>
+        <li className="relative">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
             title={isLight ? 'Dark theme' : 'Light theme'}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-300 hover:bg-card hover:text-ink sm:h-11 sm:w-11"
+            className="group relative flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink sm:h-11 sm:w-11"
           >
-            {isLight ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+            {isLight ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-9 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-card px-2 py-1 text-xs font-medium text-ink opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+            >
+              {isLight ? 'Dark' : 'Light'}
+            </span>
           </button>
         </li>
 
         <li className="hidden sm:block">
           <a
             href={SITE.resume}
-            className="ml-1 mr-1 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-ink"
+            className="ml-0.5 mr-1 inline-flex h-11 items-center rounded-full px-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted transition-colors duration-200 hover:bg-ink/[0.06] hover:text-accent"
           >
             CV
           </a>

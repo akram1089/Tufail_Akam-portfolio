@@ -5,7 +5,7 @@
  * One source of truth: change SITE.url and every URL below follows.
  */
 import { SITE, SOCIALS } from './data/site';
-import { EDUCATION, PROJECTS, ROLES, SKILLS } from './data/content';
+import { EDUCATION, OPEN_SOURCE, PROJECTS, ROLES, SKILLS } from './data/content';
 
 const origin = SITE.url.replace(/\/$/, '');
 const abs = (p: string) => `${origin}${p}`;
@@ -74,9 +74,21 @@ function jsonLd() {
     isPartOf: { '@id': `${origin}/#website` },
   }));
 
+  const openSource = OPEN_SOURCE.map((repo) => ({
+    '@type': 'SoftwareSourceCode',
+    '@id': `${origin}/#${repo.slug}`,
+    name: repo.name,
+    description: repo.summary,
+    codeRepository: repo.repo,
+    programmingLanguage: repo.language,
+    ...(repo.license === 'MIT' ? { license: 'https://opensource.org/licenses/MIT' } : {}),
+    author: { '@id': `${origin}/#person` },
+    isPartOf: { '@id': `${origin}/#website` },
+  }));
+
   return JSON.stringify({
     '@context': 'https://schema.org',
-    '@graph': [person, website, profilePage, ...works],
+    '@graph': [person, website, profilePage, ...works, ...openSource],
   });
 }
 

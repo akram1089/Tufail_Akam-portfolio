@@ -1,6 +1,6 @@
 /**
  * Single source of truth for identity, URLs and contact details.
- * Facts here match the LinkedIn profile (Profile.pdf, Aug 2026).
+ * Facts here match the LinkedIn profile (Jan 2027).
  *
  * When the custom domain is live, change `url` and re-run `npm run build`:
  * meta tags, JSON-LD, robots.txt and sitemap.xml are all generated from it.
@@ -9,12 +9,12 @@
 export const SITE = {
   url: 'https://tufailakram-portfolio.netlify.app',
   name: 'Tufail Akram',
-  role: 'Backend & AI Engineer',
-  // 53 chars — fits Google's ~60-char display.
-  title: 'Tufail Akram — Python Backend & AI Engineer, Hyderabad',
-  // 157 chars.
+  role: 'Senior Backend & AI Engineer',
+  // 54 chars — fits Google's ~60-char display.
+  title: 'Tufail Akram — Senior Backend & AI Engineer, Hyderabad',
+  // 154 chars.
   description:
-    'Backend and AI engineer, 5+ years in Python, FastAPI and Django. I build REST APIs, Snowflake ETL and LLM/RAG systems at BayRock Labs, from Hyderabad, India.',
+    'Senior backend and AI engineer in Hyderabad with 5+ years in Python, FastAPI and Pydantic. Building Agentic AI, RAG and BigQuery systems for HSBC.',
   locality: 'Hyderabad',
   region: 'Telangana',
   country: 'IN',
@@ -33,8 +33,8 @@ export const SITE = {
   ogImage: '/og.png',
   themeColor: '#121110',
   // Update both when the content changes: footer line, then sitemap <lastmod>.
-  lastUpdated: 'August 2026',
-  lastmod: '2026-08-17',
+  lastUpdated: 'January 2027',
+  lastmod: '2027-01-01',
 } as const;
 
 export const SOCIALS = [

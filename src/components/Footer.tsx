@@ -1,12 +1,13 @@
 import React from 'react';
+import { ArrowUp } from 'lucide-react';
 import { SECTIONS, SITE, SOCIALS } from '../data/site';
 
 const Footer: React.FC = () => (
-  <footer className="border-t border-line">
+  <footer className="border-t border-line/70 pb-28 sm:pb-32">
     <div className="mx-auto w-full max-w-page px-5 py-10 sm:px-8">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-h3 font-bold">
+          <p className="text-h3 font-bold tracking-tight">
             {SITE.name}
             <span className="text-accent">.</span>
           </p>
@@ -45,9 +46,18 @@ const Footer: React.FC = () => (
         </nav>
       </div>
 
-      <p className="mt-8 border-t border-line pt-6 text-sm text-muted">
-        Last updated: {SITE.lastUpdated}. Built with React and Vite, prerendered to static HTML.
-      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line/60 pt-6 text-sm text-muted">
+        <p className="font-mono text-xs">
+          Last updated: {SITE.lastUpdated}. Built with React and Vite, prerendered to static HTML.
+        </p>
+        <a
+          href="#home"
+          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-muted transition-colors hover:text-accent"
+        >
+          Back to top
+          <ArrowUp size={13} aria-hidden="true" />
+        </a>
+      </div>
     </div>
   </footer>
 );

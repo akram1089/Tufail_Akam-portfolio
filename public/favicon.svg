@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="TA">
-  <rect width="100" height="100" rx="20" fill="#e0a03c" />
-  <text x="50" y="68" text-anchor="middle" fill="#121110"
-    font-family="Segoe UI, Inter, system-ui, sans-serif" font-weight="700" font-size="54">TA</text>
+  <rect width="100" height="100" rx="20" fill="#121110" />
+  <text x="50" y="66" text-anchor="middle" fill="#EDEAE4"
+    font-family="Segoe UI, Inter, system-ui, sans-serif" font-weight="700" font-size="52">TA</text>
+  <rect x="34" y="78" width="32" height="4" rx="2" fill="#E0A03C" />
 </svg>

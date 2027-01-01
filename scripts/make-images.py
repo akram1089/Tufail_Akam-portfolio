@@ -75,17 +75,19 @@ def write_og(avatar: Image.Image) -> None:
     card = background((W, H))
     draw = ImageDraw.Draw(card)
 
-    # Constellation hint — warm dust, the same as the canvas field.
+    # Constellation hint — warm dust kept clear of all text and the portrait.
     dots = [
-        (90, 500), (170, 560), (260, 470), (1010, 120), (1080, 200),
-        (960, 250), (1130, 470), (1050, 540), (620, 70), (700, 120),
+        (560, 62), (650, 108), (748, 72),
+        (1030, 110), (1112, 168),
+        (1118, 468), (1046, 542), (960, 566),
+        (590, 558), (682, 588),
     ]
     dust = (110, 104, 94)
     for i, (x, y) in enumerate(dots):
         draw.ellipse([x - 2, y - 2, x + 2, y + 2], fill=dust)
-        # Only link neighbours — a line across the whole card reads as a scratch.
-        if i and abs(dots[i - 1][0] - x) < 200 and abs(dots[i - 1][1] - y) < 200:
-            draw.line([dots[i - 1], (x, y)], fill=(70, 66, 60), width=1)
+        # Only link close neighbours — never draw across text.
+        if i and abs(dots[i - 1][0] - x) < 160 and abs(dots[i - 1][1] - y) < 120:
+            draw.line([dots[i - 1], (x, y)], fill=(68, 64, 58), width=1)
 
     # Circular portrait on the right.
     d = 300
@@ -99,17 +101,22 @@ def write_og(avatar: Image.Image) -> None:
     card.paste(avatar.resize((d, d), Image.LANCZOS), (cx - d // 2, cy - d // 2), mask)
 
     x = 78
-    draw.text((x, 150), "Tufail Akram", font=font(SANS_BOLD, 88), fill=INK)
-    name_w = draw.textlength("Tufail Akram", font=font(SANS_BOLD, 88))
-    draw.text((x + name_w, 150), ".", font=font(SANS_BOLD, 88), fill=ACCENT)
-    draw.text((x, 268), "Backend & AI Engineer", font=font(SANS, 42), fill=MUTED)
+    draw.text((x, 148), "Tufail Akram", font=font(SANS_BOLD, 86), fill=INK)
+    name_w = draw.textlength("Tufail Akram", font=font(SANS_BOLD, 86))
+    draw.text((x + name_w, 148), ".", font=font(SANS_BOLD, 86), fill=ACCENT)
+    draw.text((x, 266), "Senior Backend & AI Engineer", font=font(SANS, 40), fill=MUTED)
     draw.text(
-        (x, 348),
-        "Python · FastAPI · Django · Snowflake · AWS",
-        font=font(SANS_LIGHT, 27),
+        (x, 346),
+        "Python · FastAPI · Pydantic · Snowflake · BigQuery",
+        font=font(SANS_LIGHT, 26),
         fill=MUTED,
     )
-    draw.text((x, 392), "LLM & RAG pipelines · Hyderabad, India", font=font(SANS_LIGHT, 27), fill=MUTED)
+    draw.text(
+        (x, 390),
+        "Agentic AI & RAG pipelines · Hyderabad, India",
+        font=font(SANS_LIGHT, 26),
+        fill=MUTED,
+    )
 
     draw.rectangle([x, 470, x + 3, 524], fill=ACCENT)
     draw.text((x + 22, 484), "tufailakram-portfolio.netlify.app", font=font(SANS, 24), fill=ACCENT)
@@ -118,17 +125,29 @@ def write_og(avatar: Image.Image) -> None:
 
 
 def write_icon() -> None:
-    """Solid amber tile with charcoal initials — legible at 16 px in a tab strip."""
+    """Charcoal tile with cream initials + amber rule — not the amber-fill look."""
     size = 180
-    icon = Image.new("RGB", (size, size), ACCENT)
+    icon = Image.new("RGB", (size, size), PAGE)
     draw = ImageDraw.Draw(icon)
-    initials = font(SANS_BOLD, 94)
+    initials = font(SANS_BOLD, 90)
     box = draw.textbbox((0, 0), "TA", font=initials)
+    text_w = box[2] - box[0]
+    text_h = box[3] - box[1]
+    # Sit a touch above centre so the accent rule has room below.
     draw.text(
-        ((size - (box[2] - box[0])) / 2 - box[0], (size - (box[3] - box[1])) / 2 - box[1]),
+        ((size - text_w) / 2 - box[0], (size - text_h) / 2 - box[1] - 8),
         "TA",
         font=initials,
-        fill=PAGE,
+        fill=INK,
+    )
+    rule_w = 58
+    rule_h = 7
+    rule_x = (size - rule_w) / 2
+    rule_y = size * 0.78
+    draw.rounded_rectangle(
+        [rule_x, rule_y, rule_x + rule_w, rule_y + rule_h],
+        radius=3,
+        fill=ACCENT,
     )
     icon.save(PUBLIC / "apple-touch-icon.png", "PNG", optimize=True)
 

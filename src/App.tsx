@@ -21,8 +21,7 @@ function App() {
 
       <ParticleBackground />
 
-      {/* Bottom padding clears the floating dock. */}
-      <main id="main" className="relative pb-28 sm:pb-32">
+      <main id="main" className="relative">
         <Hero />
         <About />
         <Skills />

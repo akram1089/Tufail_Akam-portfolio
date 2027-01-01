@@ -38,11 +38,28 @@ h3s >= 8 ? ok(`${h3s} <h3> item headings in the served HTML`) : warn(`only ${h3s
 
 for (const needle of [
   'Tufail Akram',
-  'Backend &amp; AI Engineer',
+  'Senior Backend &amp; AI Engineer',
+  'TEKsystems',
+  'HSBC',
+  'Assured Consulting',
   'BayRock Labs',
   'Cisco',
   'FinInfocom',
   'Kozy Kreative',
+  'Pydantic',
+  'BigQuery',
+  'ClickHouse',
+  'Certified ClickHouse Developer',
+  'FreeUp',
+  'github.com/akram1089/freeup',
+  'StreamLine',
+  'github.com/akram1089/sl-downlaoder',
+  'BerriAI/litellm',
+  'neuml/txtai',
+  'morluto/rea',
+  'cathrynlavery/diagram-design',
+  'DuarteSantos8/openGym',
+  'Agentic AI',
   'Snowflake',
   'RAG',
   'mailto:tufailakram81@gmail.com',
@@ -95,7 +112,7 @@ if (!ld) {
   try {
     const graph = JSON.parse(ld[1])['@graph'];
     const types = graph.map((node) => node['@type']);
-    for (const required of ['Person', 'WebSite', 'ProfilePage', 'CreativeWork']) {
+    for (const required of ['Person', 'WebSite', 'ProfilePage', 'CreativeWork', 'SoftwareSourceCode']) {
       types.includes(required)
         ? ok(`JSON-LD has ${required}`)
         : fail(`JSON-LD missing ${required}`);

@@ -2,6 +2,7 @@ import React from 'react';
 
 interface SectionProps {
   id: string;
+  index?: string;
   eyebrow: string;
   title: string;
   intro?: string;
@@ -13,14 +14,24 @@ interface SectionProps {
  * so the sections line up with each other down the page.
  * Heading order: one h1 in the hero → one h2 per section → h3 per card.
  */
-const Section: React.FC<SectionProps> = ({ id, eyebrow, title, intro, children }) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 py-20 sm:py-28">
+const Section: React.FC<SectionProps> = ({ id, index, eyebrow, title, intro, children }) => (
+  <section
+    id={id}
+    aria-labelledby={`${id}-title`}
+    className="scroll-mt-20 border-t border-line/60 py-20 sm:py-24 lg:py-28"
+  >
     <div className="mx-auto w-full max-w-page px-5 sm:px-8">
-      <header className="mb-12 text-center sm:mb-16">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">{eyebrow}</p>
-        <h2 id={`${id}-title`} className="mt-3 text-h2 font-extrabold">{title}</h2>
-        <div className="mx-auto mt-4 h-0.5 w-14 bg-accent" />
-        {intro && <p className="mx-auto mt-5 max-w-prose text-muted">{intro}</p>}
+      <header className="mb-12 text-center sm:mb-14">
+        <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
+          {index && <span className="tabular-nums text-muted">{index}</span>}
+          {index && <span aria-hidden="true" className="h-px w-4 bg-line" />}
+          <span>{eyebrow}</span>
+        </p>
+        <h2 id={`${id}-title`} className="mt-3 text-h2 font-extrabold tracking-tight">
+          {title}
+        </h2>
+        <div className="mx-auto mt-4 h-[2px] w-10 rounded-full bg-accent" />
+        {intro && <p className="mx-auto mt-5 max-w-prose text-base text-muted">{intro}</p>}
       </header>
       {children}
     </div>

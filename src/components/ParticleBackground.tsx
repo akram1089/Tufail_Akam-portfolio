@@ -50,8 +50,8 @@ const ParticleBackground: React.FC = () => {
 
     const draw = () => {
       const light = isLight();
-      // Warm neutral dust, not glowing blue nodes.
-      const dot = light ? '90, 82, 70' : '184, 176, 162';
+      // Whisper-quiet warm neutral dust, never competing with text contrast.
+      const dot = light ? '96, 86, 72' : '184, 176, 162';
       const link = dot;
 
       ctx.clearRect(0, 0, width, height);
@@ -59,7 +59,7 @@ const ParticleBackground: React.FC = () => {
       for (const p of points) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${dot}, ${light ? 0.3 : 0.34})`;
+        ctx.fillStyle = `rgba(${dot}, ${light ? 0.2 : 0.24})`;
         ctx.fill();
       }
 
@@ -72,7 +72,7 @@ const ParticleBackground: React.FC = () => {
           ctx.beginPath();
           ctx.moveTo(points[i].x, points[i].y);
           ctx.lineTo(points[j].x, points[j].y);
-          ctx.strokeStyle = `rgba(${link}, ${(1 - dist / 130) * (light ? 0.1 : 0.12)})`;
+          ctx.strokeStyle = `rgba(${link}, ${(1 - dist / 130) * (light ? 0.06 : 0.08)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -119,6 +119,14 @@ const ParticleBackground: React.FC = () => {
       ? scheduler.requestIdleCallback(begin, { timeout: 1200 })
       : window.setTimeout(begin, 300);
 
+    const themeObserver = new MutationObserver(() => {
+      if (reduced) draw();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVisibility);
 
@@ -126,6 +134,7 @@ const ParticleBackground: React.FC = () => {
       if (scheduler.cancelIdleCallback) scheduler.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
       cancelAnimationFrame(frame);
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
     };
