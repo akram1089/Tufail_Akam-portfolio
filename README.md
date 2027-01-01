@@ -14,6 +14,9 @@
     <a href="https://github.com/akram1089/Tufail_Akam-portfolio/actions/workflows/ci-cd.yml">
       <img src="https://github.com/akram1089/Tufail_Akam-portfolio/actions/workflows/ci-cd.yml/badge.svg" alt="CI / CD status" />
     </a>
+    <a href="https://github.com/akram1089/Tufail_Akam-portfolio/releases/latest">
+      <img src="https://img.shields.io/github/v/release/akram1089/Tufail_Akam-portfolio?color=E0A03C&labelColor=121110" alt="Latest release" />
+    </a>
     <a href="https://tufailakram-portfolio.netlify.app/">
       <img src="https://img.shields.io/badge/Live-tufailakram--portfolio.netlify.app-E0A03C?style=flat&labelColor=121110" alt="Live site" />
     </a>
@@ -106,7 +109,14 @@ Light mode uses a darker amber (`#9A6212`) because `#E0A03C` lacks sufficient co
 
 ```text
 .
-├── .github/workflows/ci-cd.yml   # Lint, type-check, build, verify, and Netlify deploy
+├── .github/workflows/
+│   ├── ci-cd.yml                 # Lint, type-check, build, verify, and Netlify deploy
+│   └── release.yml               # Tagged GitHub Releases + GHCR Docker image publishing
+├── deploy/
+│   ├── nginx.conf                # Container web server (headers, cache rules, /resume)
+│   └── security-headers.inc      # Shared security headers snippet (no inheritance drop)
+├── CHANGELOG.md                  # Semantic version history
+├── Dockerfile                    # Multi-stage Node 22 → Nginx 1.27 static container
 ├── netlify.toml                  # Build command (build + verify), publish dir, Node 22
 ├── public/                       # Fonts, avatar variants, og.png, icons, _redirects, PDF CV
 ├── scripts/
@@ -181,6 +191,20 @@ Under **GitHub → Settings → Secrets and variables → Actions**:
 | `NETLIFY_AUTH_TOKEN` | **User settings → Applications → Personal access tokens** |
 
 > Use **either** GitHub Actions deployment **or** Netlify's native Git repository linking — not both — to avoid duplicate production deploys.
+
+### Releases & Container Image (GHCR)
+
+Pushing a version tag (`v*`) triggers **`.github/workflows/release.yml`**, which:
+
+1. Runs `lint`, `tsc --noEmit`, `build`, and `verify` on the tagged commit.
+2. Attaches `tufailakram-portfolio-<tag>-dist.zip` and `SHA256SUMS.txt` to a **GitHub Release**.
+3. Builds the multi-stage `Dockerfile` (`node:22-alpine` → `nginx:1.27-alpine` with matching security headers, cache rules, `/resume` & `/cv` redirects, and `/healthz`) and publishes it to **GitHub Container Registry (GHCR)**:
+
+```bash
+docker run --rm -p 8080:80 ghcr.io/akram1089/tufail_akam-portfolio:latest
+```
+
+Then open **http://localhost:8080**. See [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 
 ### Switching to a Custom Domain
 
