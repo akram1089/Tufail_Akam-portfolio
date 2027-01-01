@@ -81,8 +81,41 @@ jobs:
             echo "::warning::Netlify secrets missing. Add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID under Settings -> Secrets and variables -> Actions to enable automatic production deploys."
             exit 0
           fi
+
+          export NETLIFY_AUTH_TOKEN="$(printf '%s' "$NETLIFY_AUTH_TOKEN" | tr -d '[:space:]')"
+          export NETLIFY_SITE_ID="$(printf '%s' "$NETLIFY_SITE_ID" | tr -d '[:space:]')"
+
+          if ! printf '%s' "$NETLIFY_SITE_ID" | grep -Eq '^[0-9a-fA-F-]{36}$'; then
+            echo "::warning::NETLIFY_SITE_ID is not a 36-char UUID — double-check Project configuration -> General -> Project details -> Project ID (not the site name)."
+          fi
+
+          HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer ${NETLIFY_AUTH_TOKEN}" \
+            "https://api.netlify.com/api/v1/sites/${NETLIFY_SITE_ID}")"
+          echo "Netlify API check HTTP status: ${HTTP_CODE}"
+
+          case "$HTTP_CODE" in
+            200) ;;
+            401)
+              echo "::error::NETLIFY_AUTH_TOKEN was rejected (HTTP 401). Regenerate a Personal Access Token in Netlify User settings -> Applications."
+              exit 1
+              ;;
+            403)
+              echo "::error::NETLIFY_AUTH_TOKEN does not have access to this Netlify project (HTTP 403)."
+              exit 1
+              ;;
+            404)
+              echo "::error::NETLIFY_SITE_ID was not found (HTTP 404). Make sure it is the UUID Project ID from Project configuration -> General -> Project details (and belongs to the same account as the token)."
+              exit 1
+              ;;
+            *)
+              echo "::warning::Unexpected HTTP ${HTTP_CODE} from Netlify API check; continuing to deploy."
+              ;;
+          esac
+
           SHORT_SHA="${GITHUB_SHA::7}"
           npx --yes netlify-cli@27 deploy \
             --prod \
             --dir=dist \
+            --site="$NETLIFY_SITE_ID" \
             --message="Deploy ${SHORT_SHA} from GitHub Actions"
