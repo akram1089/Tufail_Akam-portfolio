@@ -42,7 +42,7 @@ const Contact: React.FC = () => {
       intro={`${HERO.status}. Email is the fastest way to reach me — I reply to anything specific.`}
     >
       <div className="grid gap-5 lg:grid-cols-12">
-        <div className="card flex h-full flex-col justify-between p-7 sm:p-9 lg:col-span-7">
+        <div className="card flex h-full min-w-0 flex-col justify-between p-5 sm:p-9 lg:col-span-7">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               Email
@@ -58,7 +58,7 @@ const Contact: React.FC = () => {
                 type="button"
                 onClick={handleCopy}
                 aria-label={copied ? 'Email address copied' : 'Copy email address'}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card-elev px-3 py-1 font-mono text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-accent"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-line bg-card-elev px-3 py-1.5 font-mono text-xs font-medium text-muted transition-colors hover:border-accent/45 hover:text-accent"
               >
                 {copied ? (
                   <>
@@ -122,8 +122,8 @@ const Contact: React.FC = () => {
           </ul>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="card h-full p-7 sm:p-8">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="card h-full min-w-0 p-5 sm:p-8">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted">
               Elsewhere
             </h3>
@@ -153,7 +153,7 @@ const Contact: React.FC = () => {
           </div>
         </div>
 
-        <div className="card flex flex-col items-center gap-5 p-7 text-center sm:p-8 lg:col-span-12 lg:flex-row lg:justify-between lg:text-left">
+        <div className="card flex min-w-0 flex-col items-center gap-5 p-5 text-center sm:p-8 lg:col-span-12 lg:flex-row lg:justify-between lg:text-left">
           <div>
             <p className="font-semibold text-ink">Prefer the short version?</p>
             <p className="mt-0.5 text-sm text-muted">

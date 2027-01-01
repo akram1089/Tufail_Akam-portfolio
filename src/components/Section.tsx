@@ -18,9 +18,9 @@ const Section: React.FC<SectionProps> = ({ id, index, eyebrow, title, intro, chi
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className="scroll-mt-20 border-t border-line/60 py-20 sm:py-24 lg:py-28"
+    className="scroll-mt-20 border-t border-line/60 py-16 sm:py-24 lg:py-28"
   >
-    <div className="mx-auto w-full max-w-page px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-page px-4 sm:px-8">
       <header className="mb-12 text-center sm:mb-14">
         <p className="inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
           {index && <span className="tabular-nums text-muted">{index}</span>}

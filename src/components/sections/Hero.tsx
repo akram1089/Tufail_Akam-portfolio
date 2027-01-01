@@ -8,7 +8,7 @@ const SOCIAL_ICONS = { GitHub: Github, LinkedIn: Linkedin, X: Twitter } as const
 const Hero: React.FC = () => (
   <section
     id="home"
-    className="relative flex min-h-[100svh] items-center justify-center px-5 pb-28 pt-10 sm:px-8 sm:pb-28 sm:pt-12"
+    className="relative flex min-h-[100svh] items-center justify-center px-4 pb-28 pt-10 sm:px-8 sm:pb-28 sm:pt-12"
   >
     <div className="mx-auto w-full max-w-4xl text-center">
       {/* Portrait with subtle precision dual-ring frame */}
@@ -35,7 +35,7 @@ const Hero: React.FC = () => (
       </div>
 
       {/* Live role badge */}
-      <p className="rise mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 font-mono text-xs text-muted sm:mb-5 [animation-delay:40ms]">
+      <p className="rise mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-line bg-card px-3 py-1.5 font-mono text-[11px] text-muted sm:mb-5 sm:rounded-full sm:px-3.5 sm:text-xs [animation-delay:40ms]">
         <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
           <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -73,10 +73,10 @@ const Hero: React.FC = () => (
       </ul>
 
       {/* Calls to action */}
-      <div className="rise mt-7 flex items-center justify-center gap-3 sm:mt-8 [animation-delay:230ms]">
+      <div className="rise mt-7 flex flex-col items-stretch justify-center gap-3 min-[380px]:flex-row min-[380px]:items-center sm:mt-8 [animation-delay:230ms]">
         <a
           href="#projects"
-          className="group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-semibold text-page shadow-sm transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98] sm:flex-none sm:px-8 sm:text-base"
+          className="group inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 py-3.5 text-sm font-semibold text-page shadow-sm transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[0.98] min-[380px]:flex-1 sm:flex-none sm:px-8 sm:text-base"
         >
           View My Work
           <ArrowRight
@@ -87,7 +87,7 @@ const Hero: React.FC = () => (
         </a>
         <a
           href="#contact"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-card px-5 py-3.5 text-sm font-semibold text-ink transition-[border-color,color,transform] duration-200 hover:border-accent/60 hover:text-accent active:scale-[0.98] sm:flex-none sm:px-8 sm:text-base"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-5 py-3.5 text-sm font-semibold text-ink transition-[border-color,color,transform] duration-200 hover:border-accent/60 hover:text-accent active:scale-[0.98] min-[380px]:flex-1 sm:flex-none sm:px-8 sm:text-base"
         >
           <Mail size={17} aria-hidden="true" />
           Get In Touch

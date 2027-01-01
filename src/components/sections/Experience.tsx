@@ -32,11 +32,13 @@ const Experience: React.FC = () => (
             )}
           </span>
 
-          <article
-            className={`card card-hover p-6 sm:p-8 ${
-              role.current ? 'border-l-2 border-l-accent' : ''
-            }`}
-          >
+          <article className="card card-hover relative min-w-0 overflow-hidden p-5 sm:p-8">
+            {role.current && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-5 left-0 top-5 w-[3px] rounded-r-full bg-accent"
+              />
+            )}
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -65,7 +67,7 @@ const Experience: React.FC = () => (
               </div>
 
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs tabular-nums text-muted">
-                <li className="flex items-center gap-1.5">
+                <li className="flex flex-wrap items-center gap-1.5">
                   <Calendar size={14} aria-hidden="true" className="shrink-0" />
                   <span>{role.period}</span>
                   {role.tenure && !role.current && (
@@ -110,7 +112,7 @@ const Experience: React.FC = () => (
     </ol>
 
     <div className="mt-6 grid gap-5 md:grid-cols-2 sm:pl-10">
-      <div className="card p-6 sm:p-7">
+      <div className="card min-w-0 p-5 sm:p-7">
         <h3 className="flex items-center gap-2.5 border-b border-line/70 pb-4 text-h3 font-bold">
           <GraduationCap size={19} className="text-accent" aria-hidden="true" />
           Education
@@ -126,7 +128,7 @@ const Experience: React.FC = () => (
         </ul>
       </div>
 
-      <div className="card p-6 sm:p-7">
+      <div className="card min-w-0 p-5 sm:p-7">
         <h3 className="flex items-center gap-2.5 border-b border-line/70 pb-4 text-h3 font-bold">
           <Award size={19} className="text-accent" aria-hidden="true" />
           Certifications

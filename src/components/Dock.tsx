@@ -68,9 +68,9 @@ const Dock: React.FC = () => {
   return (
     <nav
       aria-label="Sections"
-      className="no-print fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 sm:bottom-6"
+      className="no-print fixed inset-x-0 bottom-4 z-50 flex justify-center px-2 sm:bottom-6 sm:px-3"
     >
-      <ul className="dock-surface flex items-center gap-0.5 rounded-full p-1.5 sm:gap-1 sm:p-2">
+      <ul className="dock-surface flex max-w-full items-center gap-0.5 rounded-full p-1 min-[380px]:p-1.5 sm:gap-1 sm:p-2">
         {SECTIONS.map((section) => {
           const Icon = ICONS[section.icon];
           const isActive = active === section.id;
@@ -81,10 +81,10 @@ const Dock: React.FC = () => {
                 aria-label={section.label}
                 aria-current={isActive ? 'true' : undefined}
                 title={section.label}
-                className={`group relative flex h-10 items-center justify-center gap-2 rounded-full transition-all duration-300 ease-out sm:h-11 ${
+                className={`group relative flex h-9 items-center justify-center gap-2 rounded-full transition-all duration-300 ease-out min-[380px]:h-10 sm:h-11 ${
                   isActive
-                    ? 'bg-accent px-3 text-page sm:px-4'
-                    : 'w-10 text-muted hover:bg-ink/[0.06] hover:text-ink sm:w-11'
+                    ? 'w-9 bg-accent text-page min-[380px]:w-10 sm:w-auto sm:px-4'
+                    : 'w-9 text-muted hover:bg-ink/[0.06] hover:text-ink min-[380px]:w-10 sm:w-11'
                 }`}
               >
                 <Icon size={17} aria-hidden="true" className="shrink-0" />
@@ -106,7 +106,7 @@ const Dock: React.FC = () => {
           );
         })}
 
-        <li aria-hidden="true" className="mx-1 h-5 w-px bg-line" />
+        <li aria-hidden="true" className="mx-0.5 h-5 w-px bg-line sm:mx-1" />
 
         <li className="relative">
           <button
@@ -114,7 +114,7 @@ const Dock: React.FC = () => {
             onClick={toggleTheme}
             aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
             title={isLight ? 'Dark theme' : 'Light theme'}
-            className="group relative flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink sm:h-11 sm:w-11"
+            className="group relative flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-ink/[0.06] hover:text-ink min-[380px]:h-10 min-[380px]:w-10 sm:h-11 sm:w-11"
           >
             {isLight ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
             <span

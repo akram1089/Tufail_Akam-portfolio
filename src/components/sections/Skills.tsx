@@ -18,13 +18,13 @@ const Skills: React.FC = () => (
       {SKILLS.filter((group) => group.items.length > 0).map((group, index) => {
         const Icon = ICONS[index % ICONS.length];
         return (
-          <div key={group.title} className="card card-hover card-lift flex flex-col p-6 sm:p-7">
+          <div key={group.title} className="card card-hover card-lift flex min-w-0 flex-col p-5 sm:p-7">
             <div className="flex items-start justify-between gap-4 border-b border-line/70 pb-5">
-              <div className="flex items-center gap-3.5">
+              <div className="flex min-w-0 items-center gap-3.5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl accent-soft">
                   <Icon size={19} aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-h3 font-bold">{group.title}</h3>
                   <p className="mt-0.5 text-sm text-muted">{group.note}</p>
                 </div>

@@ -19,7 +19,7 @@ const About: React.FC = () => (
     intro="Backend first, data close behind, and now enterprise Agentic AI in production."
   >
     <div className="grid gap-6 lg:grid-cols-12">
-      <div className="card flex flex-col p-7 sm:p-9 lg:col-span-7">
+      <div className="card flex min-w-0 flex-col p-5 sm:p-9 lg:col-span-7">
         <div className="flex-1">
           {ABOUT.paragraphs.map((paragraph, index) => (
             <p
@@ -34,18 +34,24 @@ const About: React.FC = () => (
         </div>
 
         {/* Concise career arc strip */}
-        <ol className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-5">
+        <ol className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3 md:grid-cols-5">
           {ABOUT.arc.map((stop, idx) => (
             <li
               key={stop.org}
-              className={`p-3 ${idx === 0 ? 'bg-card-elev' : 'bg-card'} ${
-                idx === ABOUT.arc.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+              className={`min-w-0 p-2.5 lg:p-3 ${idx === 0 ? 'bg-card-elev' : 'bg-card'} ${
+                idx === ABOUT.arc.length - 1 ? 'col-span-2 sm:col-span-2 md:col-span-1' : ''
               }`}
             >
-              <p className={`text-xs font-semibold ${idx === 0 ? 'text-accent' : 'text-ink'}`}>
+              <p
+                className={`break-words text-xs font-semibold ${
+                  idx === 0 ? 'text-accent' : 'text-ink'
+                }`}
+              >
                 {stop.org}
               </p>
-              <p className="mt-0.5 font-mono text-xs leading-snug text-muted">{stop.sub}</p>
+              <p className="mt-0.5 break-words font-mono text-xs leading-snug text-muted">
+                {stop.sub}
+              </p>
             </li>
           ))}
         </ol>
@@ -53,7 +59,7 @@ const About: React.FC = () => (
         <p className="mt-5 text-sm text-muted">{HERO.status}.</p>
       </div>
 
-      <div className="flex flex-col gap-6 lg:col-span-5">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
         <ul className="card shrink-0 divide-y divide-line">
           {FACTS.map((fact) => (
             <li key={fact.label} className="flex items-start gap-4 p-5 sm:p-6">

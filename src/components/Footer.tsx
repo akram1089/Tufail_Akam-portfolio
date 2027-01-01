@@ -4,7 +4,7 @@ import { SECTIONS, SITE, SOCIALS } from '../data/site';
 
 const Footer: React.FC = () => (
   <footer className="border-t border-line/70 pb-28 sm:pb-32">
-    <div className="mx-auto w-full max-w-page px-5 py-10 sm:px-8">
+    <div className="mx-auto w-full max-w-page px-4 py-10 sm:px-8">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-h3 font-bold tracking-tight">

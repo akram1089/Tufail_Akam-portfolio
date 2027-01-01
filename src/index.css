@@ -61,12 +61,14 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
     scrollbar-color: rgb(var(--line)) transparent;
     scrollbar-width: thin;
   }
 
   body {
     @apply bg-page font-sans text-ink antialiased;
+    overflow-x: clip;
     /* A single warm wash off the top-right corner — enough that the field is not
        dead flat, far short of a glow. */
     background-image:
@@ -74,6 +76,12 @@
       radial-gradient(850px 560px at 8% 102%, rgb(var(--ink) / 0.03), transparent 58%);
     background-attachment: fixed;
     min-height: 100svh;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background-attachment: scroll;
+    }
   }
 
   h1,
