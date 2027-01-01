@@ -59,7 +59,7 @@ jobs:
           ARCHIVE="tufailakram-portfolio-${{ steps.meta.outputs.tag }}-dist.zip"
           (cd dist && zip -r "../${ARCHIVE}" .)
           sha256sum "${ARCHIVE}" > SHA256SUMS.txt
-          echo "archive=${ARCHIVE}" >> "$GITHUB_ENV"
+          echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
 
       - name: Log in to GitHub Container Registry (GHCR)
         uses: docker/login-action@v3
