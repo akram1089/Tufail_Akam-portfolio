@@ -1,125 +1,201 @@
-# tufail-akram-portfolio
+<div align="center">
+  <a href="https://tufailakram-portfolio.netlify.app/">
+    <img src="public/og.png" alt="Tufail Akram — Senior Backend & AI Engineer portfolio preview" width="100%" />
+  </a>
 
-One-page portfolio. React 18 + Vite + Tailwind, **prerendered to static HTML** at build
-time so the whole page is readable without JavaScript.
+  <h1>Tufail Akram — Portfolio</h1>
 
-## Commands
+  <p>
+    <strong>Prerendered single-page portfolio for a Senior Backend &amp; AI Engineer.</strong><br />
+    React 18 · TypeScript · Vite 5 · Tailwind CSS 3 — compiled to static HTML with zero third-party runtime requests.
+  </p>
 
-```bash
-npm install
-npm run dev       # dev server (empty #root, client-rendered)
-npm run build     # client build → SSR build → prerender → dist/
-npm run verify    # 53 checks against dist/ — exits non-zero on failure
-npm run images    # regenerate public/ images (needs Python + Pillow)
-npm run lint
-npm run preview   # serve dist/ locally on :4173
+  <p>
+    <a href="https://github.com/akram1089/Tufail_Akam-portfolio/actions/workflows/ci-cd.yml">
+      <img src="https://github.com/akram1089/Tufail_Akam-portfolio/actions/workflows/ci-cd.yml/badge.svg" alt="CI / CD status" />
+    </a>
+    <a href="https://tufailakram-portfolio.netlify.app/">
+      <img src="https://img.shields.io/badge/Live-tufailakram--portfolio.netlify.app-E0A03C?style=flat&labelColor=121110" alt="Live site" />
+    </a>
+    <img src="https://img.shields.io/badge/Node-22%20LTS-339933?style=flat&labelColor=121110" alt="Node 22" />
+    <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat&labelColor=121110" alt="React 18" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&labelColor=121110" alt="TypeScript 5" />
+    <img src="https://img.shields.io/badge/Deployed%20on-Netlify-00C7B7?style=flat&labelColor=121110" alt="Deployed on Netlify" />
+  </p>
+
+  <p>
+    <a href="https://tufailakram-portfolio.netlify.app/"><strong>Live Site</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://tufailakram-portfolio.netlify.app/resume"><strong>Résumé PDF</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/tufail-akram"><strong>LinkedIn</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/akram1089"><strong>GitHub</strong></a>
+  </p>
+</div>
+
+---
+
+## Overview
+
+Most React portfolios ship an empty `<div id="root"></div>` and rely on client-side JavaScript to render every word. This site compiles the exact React component tree through Vite's SSR bundler at build time, injects the rendered markup into `dist/index.html`, inlines the compiled CSS, generates SEO artifacts from a single source of truth, and gates every deploy with automated checks.
+
+### Highlights
+
+- **Full static HTML prerendering** — hero `<h1>`, all section `<h2>` headings, experience, projects, open-source repositories, merged PRs, and contact links exist in raw `dist/index.html` with JavaScript disabled.
+- **Zero third-party runtime requests** — self-hosted `Inter` variable font (`48 kB`, preloaded) and bundled Lucide SVG icons; no external font CDNs, trackers, or hot-linked stock images.
+- **Single-source-of-truth SEO & Schema.org** — changing `SITE.url` in `src/data/site.ts` updates canonical URL, Open Graph, Twitter cards, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `CreativeWork`, `SoftwareSourceCode`), `robots.txt`, `sitemap.xml`, and `site.webmanifest`.
+- **Deploy-proof headers** — `vite.config.ts` emits `dist/_headers` directly into the published folder so security and cache headers apply on both automated and manual Netlify deploys.
+- **Accessible & responsive** — warm charcoal dark default + opt-in paper light theme (no-flash boot script), skip link, labeled landmarks, `tabular-nums` indices, `prefers-reduced-motion`, mobile-safe `overflow-x: clip`, and print styling.
+- **Automated CI/CD & verification** — GitHub Actions runs `npm ci`, `lint`, `tsc --noEmit`, `build`, and `npm run verify` (70+ checks covering raw HTML, head tags, JSON-LD, assets, bundle weight, banned filler words, and accessibility basics) before deploying to Netlify production.
+
+---
+
+## Build & Deployment Pipeline
+
+```mermaid
+flowchart LR
+  A["src/data/site.ts\nsrc/data/content.ts"] --> B["vite build\n(Client + SEO Plugin)"]
+  B --> C["vite build --ssr\n(entry-server.tsx)"]
+  C --> D["scripts/prerender.mjs\n(Inject HTML + Inline CSS)"]
+  D --> E["scripts/verify.mjs\n(HTML, SEO, Assets, Copy)"]
+  E --> F["GitHub Actions\nNetlify Production Deploy"]
 ```
 
-## How the prerender works
+1. **`vite build`** compiles the client bundle, injects `<head>` metadata via the `portfolio-seo` plugin in `vite.config.ts`, and emits `_headers`, `robots.txt`, `sitemap.xml`, and `site.webmanifest` into `dist/`.
+2. **`vite build --ssr src/entry-server.tsx`** compiles the same React components for Node into `dist/server/`.
+3. **`scripts/prerender.mjs`** calls `render()`, injects markup into `<!--app-html-->`, inlines the compiled stylesheet (eliminating render-blocking CSS), verifies an `<h1>` exists, and removes `dist/server/`.
+4. **`src/main.tsx`** hydrates with `hydrateRoot` when `#root` already has prerendered nodes and falls back to `createRoot` during local `npm run dev`.
+5. **`.github/workflows/ci-cd.yml`** verifies every PR and push to `main`, validates Netlify API access, and deploys `dist/` to production via `netlify-cli@27`.
 
-`npm run build` runs three steps:
+---
 
-1. `vite build` — client bundle plus `dist/index.html`, still holding
-   `<div id="root"><!--app-html--></div>`.
-2. `vite build --ssr src/entry-server.tsx` — the same components compiled for Node,
-   into `dist/server/`.
-3. `scripts/prerender.mjs` — calls `render()`, injects the HTML into the placeholder,
-   inlines the stylesheet, then deletes `dist/server/`.
+## Portfolio Sections
 
-`src/main.tsx` calls `hydrateRoot` when `#root` already has children and `createRoot`
-when it doesn't, so dev and production both work from one entry point. The build fails
-loudly rather than shipping a broken page: `prerender.mjs` throws if the rendered output
-has no `<h1>` or the placeholder is missing.
+| Section | Contents |
+| --- | --- |
+| **Hero** | Dual-ring portrait, live role badge (`Senior SWE · HSBC via TEKsystems`), headline, 8 stack chips (6 on narrow phones), CTAs, social links, and résumé download |
+| **About** | Engineering summary, 5-stop career arc strip, location/experience facts, and 4 languages |
+| **Skills** | Balanced 2×2 matrix (`Core backend`, `AI & agentic systems`, `Data & cloud`, `Delivery & full-stack`) — no invented percentage bars |
+| **Experience** | 5-role timeline (`TEKsystems / HSBC`, `Assured Consulting Group`, `BayRock Labs / Cisco`, `FinInfocom`, `Kozy Kreative`), Education, and Certifications including the verified Credly link for **Certified ClickHouse Developer** |
+| **Projects & Open Source** | Discipline filter (`All`, `AI`, `Backend`, `Data`, `Full-stack`), 6 enterprise/client case studies with a responsive System Flow diagram, 2 original public repositories (**FreeUp**, **StreamLine**), and 9 verified merged upstream PRs across 5 repositories |
+| **Contact** | Direct `mailto:` link with one-click clipboard copy, phone, WhatsApp, location, social profiles, and résumé CTA |
+| **Navigation** | Floating bottom dock with scroll-spy active label expansion (desktop), hover/focus tooltips, dark/light toggle, and CV link |
 
-Entrance animations are CSS-only and time-based — never gated on JavaScript or
-IntersectionObserver — so prerendered text is readable with JS off and by crawlers.
+---
 
-## Where things live
+## Design System
 
-| What | File |
-|---|---|
-| Name, role, URL, email, socials, image paths | `src/data/site.ts` |
-| Every word on the page | `src/data/content.ts` |
-| `<head>`, JSON-LD, robots.txt, sitemap.xml, webmanifest | `src/seo.ts` |
-| Colours, type scale, motion | `src/index.css`, `tailwind.config.js` |
-| Constellation background (canvas) | `src/components/ParticleBackground.tsx` |
-| Floating navigation | `src/components/Dock.tsx` |
-| Facts still needed from Tufail | `content/FACTS.md` |
-| Copy as it was before the rewrite | `content/current-copy.md` |
+**Warm charcoal and one amber.** Solid surfaces, hairline borders, and subtle specular top rims — no purple/blue gradients, glassmorphism, or neon glow.
 
-**Changing the domain is a one-line edit**: `SITE.url` in `src/data/site.ts`. Canonical,
-OG tags, Twitter tags, JSON-LD, `robots.txt` and `sitemap.xml` are all generated from it
-by the `portfolio-seo` plugin in `vite.config.ts` — which also injects the whole `<head>`
-into `index.html` in dev and in build.
+| Token | Charcoal (default `:root`) | Paper (opt-in `.light`) |
+| --- | --- | --- |
+| `--page` | `#121110` | `#FAF8F4` |
+| `--card` | `#1C1A18` | `#FFFFFF` |
+| `--card-elev` | `#24211E` | `#F4F0E8` |
+| `--line` | `#34302C` | `#E2DCD1` |
+| `--ink` | `#EDEAE4` | `#1A1815` |
+| `--muted` | `#A39E94` | `#665F54` |
+| `--accent` | `#E0A03C` | `#9A6212` |
 
-## Design system
+Light mode uses a darker amber (`#9A6212`) because `#E0A03C` lacks sufficient contrast on warm paper. Theme preference persists in `localStorage` and applies before first paint via an inline `<head>` script to avoid flashing.
 
-**Charcoal and one amber. No gradients anywhere.** The blue→purple gradient this
-replaced is the default palette of every AI-generated portfolio, and the audit doc
-banned it outright ("no purple-blue gradients, no glassmorphism cards, no neon glow").
-What went with it: gradient text, gradient-filled pills, the translucent `backdrop-blur`
-cards, and the glow behind the portrait. Surfaces are solid; the accent is the only
-colour on the page.
+---
 
-The accent appears on exactly six things — links, the active dock item, the primary
-button, the rule under each section title, list markers, and the full stop after the
-name. Icon tiles and project tags use `.accent-soft` (10% tint + 25% border) so they
-read as quiet, not as six more buttons.
+## Project Structure
 
-**Changing the accent is a two-line edit**: `--accent` under `:root` and under `.light`
-in `src/index.css`. Both values are needed — `#E0A03C` is 8.2:1 on charcoal but only
-1.9:1 on paper, so the light theme uses a darker amber (`#9A6212`, 4.8:1).
-
-| | charcoal (default) | paper (`.light`) |
-|---|---|---|
-| page | `#121110` | `#FAF8F4` |
-| card | `#1E1C1A` | `#FFFFFF` |
-| text | `#EDEAE4` — 15.7:1 | `#1A1815` — 15.2:1 |
-| muted | `#A39E94` — 7.1:1 | `#6B6459` — 5.5:1 |
-| accent | `#E0A03C` — 8.2:1 | `#9A6212` — 4.8:1 |
-
-Dark is the default; light is an explicit opt-in stored in `localStorage` and applied by
-an inline script before first paint, so there is no flash. Both themes are driven by CSS
-variables on `:root` / `.light` — components never use `dark:` variants.
-
-Inter is self-hosted (one variable file, latin subset, 48 kB, preloaded), so the page
-makes **zero third-party requests**.
-
-The constellation canvas is decoration: `aria-hidden`, started on `requestIdleCallback`
-so it never competes with hydration, paused when the tab is hidden, capped at 55
-particles and DPR 2, and reduced to a single static frame under
-`prefers-reduced-motion`.
-
-## Measured (Lighthouse 13, mobile, local preview of `dist/`)
-
-| | Performance | Accessibility | Best practices | SEO |
-|---|---|---|---|---|
-| live site, before | 68 | 94 | 77 | 100 |
-| this build | **96–100** | **100** | **100** | **100** |
-
-FCP 1.1–1.3 s · LCP 1.8–2.0 s · CLS 0 · TBT 10–130 ms · 137 kB total · 0 third-party
-requests. Performance swings run to run on a busy machine (96, 97, 100, 100 across four
-local runs); the other three categories were 100 every time.
-
-Full report: `lighthouse-after.report.html`. Re-run with:
-
-```bash
-npm run build && npm run preview &
-npx lighthouse http://localhost:4173/ --output=html --output-path=./lighthouse-after \
-  --only-categories=performance,seo,accessibility,best-practices --chrome-flags="--headless=new"
+```text
+.
+├── .github/workflows/ci-cd.yml   # Lint, type-check, build, verify, and Netlify deploy
+├── netlify.toml                  # Build command (build + verify), publish dir, Node 22
+├── public/                       # Fonts, avatar variants, og.png, icons, _redirects, PDF CV
+├── scripts/
+│   ├── make-images.py            # Generates avatar sizes, og.png, and apple-touch-icon.png
+│   ├── prerender.mjs             # SSR HTML injection + stylesheet inlining
+│   └── verify.mjs                # Automated raw HTML, SEO, JSON-LD, asset & copy gate
+├── src/
+│   ├── components/
+│   │   ├── Dock.tsx              # Floating navigation + scroll-spy + theme toggle
+│   │   ├── Footer.tsx            # Sitemap links, last-updated stamp, back-to-top
+│   │   ├── ParticleBackground.tsx# Idle-scheduled, reduced-motion-safe subtle canvas
+│   │   ├── Section.tsx           # Shared section container and indexed heading block
+│   │   └── sections/             # Hero, About, Skills, Experience, Projects, Contact
+│   ├── contexts/ThemeContext.tsx # Dark/light state synced with localStorage
+│   ├── data/
+│   │   ├── site.ts               # Identity, URLs, contact info, nav order, freshness dates
+│   │   └── content.ts            # Bio, skills, roles, projects, open source, merged PRs
+│   ├── seo.ts                    # <head>, JSON-LD graph, _headers, robots, sitemap, manifest
+│   ├── entry-server.tsx          # SSR render entry point
+│   ├── main.tsx                  # hydrateRoot / createRoot entry point
+│   └── index.css                 # Self-hosted @font-face, theme tokens, motion rules
+└── vite.config.ts                # portfolio-seo plugin + client/SSR build config
 ```
 
-## Deploying
+---
 
-Automated CI/CD lives in `.github/workflows/ci-cd.yml`:
+## Local Development
 
-- Every pull request and push to `main` runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run verify`, then uploads `dist/`.
-- Pushes to `main` automatically deploy `dist/` (including `_headers` and `_redirects`) to Netlify production once two repository secrets are set under **GitHub → Settings → Secrets and variables → Actions**:
-  - `NETLIFY_AUTH_TOKEN` — Netlify User Settings → Applications → Personal access tokens
-  - `NETLIFY_SITE_ID` — Netlify Site configuration → General → Site details → Site ID
+**Prerequisites:** Node.js `22+` (Python 3 + Pillow only if regenerating images with `npm run images`).
 
-Alternatively, link the GitHub repo directly inside Netlify (**Build & deploy → Link repository**) — `netlify.toml` already gates builds with `npm run build && npm run verify` on Node 22. Pick **one** deployment path (GitHub Actions *or* Netlify Git linking), not both, to avoid duplicate production deploys.
+```bash
+npm ci               # install locked dependencies
+npm run dev          # start dev server at http://localhost:5173
+npm run build        # client build → SSR build → prerender → dist/
+npm run verify       # run automated checks against dist/ (non-zero on failure)
+npm run preview      # serve built dist/ locally at http://localhost:4173
+npm run lint         # ESLint across repository
+npx tsc --noEmit     # TypeScript type-check
+npm run images       # regenerate avatars, og.png, and apple-touch-icon.png
+```
 
-After deploying, check **View Source** in the browser — the hero `<h1>`, every section
-`<h2>`, all project copy and the contact links must be visible there, not only in the
-inspector.
+### Current Build Output
+
+| Metric | Value |
+| --- | --- |
+| Prerendered HTML (`dist/index.html`) | `133.8 kB` |
+| Inlined CSS | `28.4 kB` uncompressed (`~6.5 kB` gzip) |
+| JavaScript bundle | `205.1 kB` uncompressed (`~63.3 kB` gzip) |
+| Open Graph card (`public/og.png`) | `150 kB` (`1200×630`) |
+| JSON-LD graph | 11 nodes (`Person`, `WebSite`, `ProfilePage`, `CreativeWork`, `SoftwareSourceCode`) |
+| Automated checks (`npm run verify`) | `71 passed · 1 warning · 0 failures` *(JS > 200 kB uncompressed advisory)* |
+| Third-party runtime requests | `0` |
+
+> **Historical Lighthouse baseline (local mobile audit prior to the Jan 2027 update):** Performance `96–100` · Accessibility `100` · Best Practices `100` · SEO `100` (vs. `68 / 94 / 77 / 100` before prerendering).
+
+---
+
+## CI/CD & Deployment
+
+Every pull request and push to `main` triggers **`.github/workflows/ci-cd.yml`**:
+
+1. **`verify` job:** runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run verify`, then uploads `dist/`.
+2. **`deploy` job** (`main` pushes / manual dispatch only): validates access via the Netlify API (`401` / `403` / `404` diagnostics) and publishes `dist/` to production using `netlify-cli@27`.
+
+### Required Repository Secrets
+
+Under **GitHub → Settings → Secrets and variables → Actions**:
+
+| Secret | Where to find it in Netlify |
+| --- | --- |
+| `NETLIFY_SITE_ID` | **Project configuration → General → Project details → Project ID** (36-char UUID) |
+| `NETLIFY_AUTH_TOKEN` | **User settings → Applications → Personal access tokens** |
+
+> Use **either** GitHub Actions deployment **or** Netlify's native Git repository linking — not both — to avoid duplicate production deploys.
+
+### Switching to a Custom Domain
+
+1. Update `SITE.url` in `src/data/site.ts`.
+2. Set the custom domain as primary in Netlify with HTTPS enabled.
+3. Uncomment the `301!` redirect in `public/_redirects` so the `.netlify.app` subdomain consolidates into the primary domain.
+4. Push to `main` — canonical URLs, OG tags, JSON-LD, `robots.txt`, and `sitemap.xml` regenerate automatically.
+
+---
+
+## Author
+
+**Tufail Akram** — Senior Backend & AI Engineer · Hyderabad, India  
+[Portfolio](https://tufailakram-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/tufail-akram) · [GitHub](https://github.com/akram1089) · [X](https://x.com/tufailakram1089) · [tufailakram81@gmail.com](mailto:tufailakram81@gmail.com)
+
+---
+
+<sub>No open-source license file is included in this repository. Feel free to reference the build and architecture patterns; please do not reuse personal biography, images, or résumé content verbatim.</sub>
