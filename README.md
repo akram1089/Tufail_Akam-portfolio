@@ -111,9 +111,14 @@ npx lighthouse http://localhost:4173/ --output=html --output-path=./lighthouse-a
 
 ## Deploying
 
-Netlify builds with `netlify.toml` (`npm run build` → publish `dist`). Security and cache
-headers are set there; `public/_redirects` holds the `/resume` and `/cv` short links plus
-the commented-out 301 to use once a custom domain is live.
+Automated CI/CD lives in `.github/workflows/ci-cd.yml`:
+
+- Every pull request and push to `main` runs `npm ci`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run verify`, then uploads `dist/`.
+- Pushes to `main` automatically deploy `dist/` (including `_headers` and `_redirects`) to Netlify production once two repository secrets are set under **GitHub → Settings → Secrets and variables → Actions**:
+  - `NETLIFY_AUTH_TOKEN` — Netlify User Settings → Applications → Personal access tokens
+  - `NETLIFY_SITE_ID` — Netlify Site configuration → General → Site details → Site ID
+
+Alternatively, link the GitHub repo directly inside Netlify (**Build & deploy → Link repository**) — `netlify.toml` already gates builds with `npm run build && npm run verify` on Node 22. Pick **one** deployment path (GitHub Actions *or* Netlify Git linking), not both, to avoid duplicate production deploys.
 
 After deploying, check **View Source** in the browser — the hero `<h1>`, every section
 `<h2>`, all project copy and the contact links must be visible there, not only in the
